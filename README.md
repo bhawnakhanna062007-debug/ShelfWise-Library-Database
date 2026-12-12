@@ -70,5 +70,51 @@ by publication year using WHERE and ORDER BY.
 4. Execute seed.sql.
 5. Run queries from queries_week1.sql.
 
+
+## Week 2 – Database Normalisation and Relationships
+
+### 1. Database Normalisation
+
+In Week 1, author names were stored directly in the `books` table.
+
+In Week 2, the database was normalised by creating a separate `authors` table. The `book_authors` table connects books and authors using foreign keys.
+
+This reduces repeated author information and supports multiple authors for a single book.
+
+### 2. Tables and Relationships
+
+The database contains five tables:
+
+- `authors` – stores author details.
+- `books` – stores book information.
+- `book_authors` – connects books with authors.
+- `members` – stores library member details.
+- `loans` – stores book borrowing records.
+
+### 3. Constraints
+
+The database uses:
+
+- Primary Keys to uniquely identify records.
+- Foreign Keys to connect related tables.
+- NOT NULL to prevent missing required values.
+- UNIQUE to prevent duplicate member emails.
+- CHECK to ensure the return date is later than the issue date.
+
+### 4. SQL Concepts Practised
+
+- INNER JOIN
+- LEFT JOIN
+- GROUP BY
+- COUNT()
+- HAVING
+- Foreign Key validation
+- CHECK constraint testing
+
+### 5. Testing
+
+All five tables were populated successfully. Foreign Key and CHECK constraint tests were also performed successfully.
+
+
 ## Author
 Bhawna Khanna

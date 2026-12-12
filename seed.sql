@@ -1,32 +1,83 @@
 
 -- ShelfWise Library Database
--- Sample Data Insertion
+-- Week 2: Sample Data Insertion
+
+PRAGMA foreign_keys = ON;
+
+-- 20 Authors
+INSERT INTO authors (author_id, author_name) VALUES
+(1, 'A.P.J. Abdul Kalam'),
+(2, 'Anne Frank'),
+(3, 'Cal Newport'),
+(4, 'Eckhart Tolle'),
+(5, 'F. Scott Fitzgerald'),
+(6, 'George Orwell'),
+(7, 'Harper Lee'),
+(8, 'Hector Garcia'),
+(9, 'J.K. Rowling'),
+(10, 'J.R.R. Tolkien'),
+(11, 'James Clear'),
+(12, 'Jane Austen'),
+(13, 'John Green'),
+(14, 'Markus Zusak'),
+(15, 'Napoleon Hill'),
+(16, 'Paulo Coelho'),
+(17, 'Robert Kiyosaki'),
+(18, 'Rudyard Kipling'),
+(19, 'Stephen Hawking'),
+(20, 'Yuval Noah Harari');
 
 -- 20 Books
-INSERT INTO books VALUES
-(1, 'The Alchemist', 'Paulo Coelho', 'Fiction', 1988),
-(2, 'Harry Potter', 'J.K. Rowling', 'Fantasy', 1997),
-(3, 'Atomic Habits', 'James Clear', 'Self-Help', 2018),
-(4, 'Wings of Fire', 'A.P.J. Abdul Kalam', 'Biography', 1999),
-(5, 'The Great Gatsby', 'F. Scott Fitzgerald', 'Classic', 1925),
-(6, '1984', 'George Orwell', 'Dystopian', 1949),
-(7, 'Rich Dad Poor Dad', 'Robert Kiyosaki', 'Finance', 1997),
-(8, 'Pride and Prejudice', 'Jane Austen', 'Romance', 1813),
-(9, 'The Hobbit', 'J.R.R. Tolkien', 'Fantasy', 1937),
-(10, 'Ikigai', 'Hector Garcia', 'Self-Help', 2016),
-(11, 'To Kill a Mockingbird', 'Harper Lee', 'Classic', 1960),
-(12, 'The Power of Now', 'Eckhart Tolle', 'Self-Help', 1997),
-(13, 'The Book Thief', 'Markus Zusak', 'Historical Fiction', 2005),
-(14, 'Sapiens', 'Yuval Noah Harari', 'History', 2011),
-(15, 'The Fault in Our Stars', 'John Green', 'Romance', 2012),
-(16, 'Think and Grow Rich', 'Napoleon Hill', 'Finance', 1937),
-(17, 'The Jungle Book', 'Rudyard Kipling', 'Adventure', 1894),
-(18, 'A Brief History of Time', 'Stephen Hawking', 'Science', 1988),
-(19, 'The Diary of a Young Girl', 'Anne Frank', 'Biography', 1947),
-(20, 'Deep Work', 'Cal Newport', 'Productivity', 2016);
+INSERT INTO books
+(book_id, title, genre, publication_year) VALUES
+(1, 'The Alchemist', 'Fiction', 1988),
+(2, 'Harry Potter', 'Fantasy', 1997),
+(3, 'Atomic Habits', 'Self-Help', 2018),
+(4, 'Wings of Fire', 'Biography', 1999),
+(5, 'The Great Gatsby', 'Classic', 1925),
+(6, '1984', 'Dystopian', 1949),
+(7, 'Rich Dad Poor Dad', 'Finance', 1997),
+(8, 'Pride and Prejudice', 'Romance', 1813),
+(9, 'The Hobbit', 'Fantasy', 1937),
+(10, 'Ikigai', 'Self-Help', 2016),
+(11, 'To Kill a Mockingbird', 'Classic', 1960),
+(12, 'The Power of Now', 'Self-Help', 1997),
+(13, 'The Book Thief', 'Historical Fiction', 2005),
+(14, 'Sapiens', 'History', 2011),
+(15, 'The Fault in Our Stars', 'Romance', 2012),
+(16, 'Think and Grow Rich', 'Finance', 1937),
+(17, 'The Jungle Book', 'Adventure', 1894),
+(18, 'A Brief History of Time', 'Science', 1988),
+(19, 'The Diary of a Young Girl', 'Biography', 1947),
+(20, 'Deep Work', 'Productivity', 2016);
+
+-- Book and Author Relationships
+-- Stretch Goal: Multiple authors per book supported
+INSERT INTO book_authors (book_id, author_id) VALUES
+(1, 16),
+(2, 9),
+(3, 11),
+(4, 1),
+(5, 5),
+(6, 6),
+(7, 17),
+(8, 12),
+(9, 10),
+(10, 8),
+(11, 7),
+(12, 4),
+(13, 14),
+(14, 20),
+(15, 13),
+(16, 15),
+(17, 18),
+(18, 19),
+(19, 2),
+(20, 3);
 
 -- 10 Members
-INSERT INTO members VALUES
+INSERT INTO members
+(member_id, name, email, join_date) VALUES
 (1, 'Aarav Sharma', 'aarav@example.com', '2026-01-05'),
 (2, 'Priya Verma', 'priya@example.com', '2026-01-10'),
 (3, 'Rahul Singh', 'rahul@example.com', '2026-01-15'),
@@ -39,7 +90,8 @@ INSERT INTO members VALUES
 (10, 'Meera Nair', 'meera@example.com', '2026-03-15');
 
 -- 25 Loans
-INSERT INTO loans VALUES
+INSERT INTO loans
+(loan_id, book_id, member_id, issue_date, return_date) VALUES
 (1, 1, 1, '2026-04-01', '2026-04-10'),
 (2, 2, 2, '2026-04-02', '2026-04-12'),
 (3, 3, 3, '2026-04-03', NULL),
@@ -64,4 +116,6 @@ INSERT INTO loans VALUES
 (22, 4, 5, '2026-05-02', NULL),
 (23, 7, 7, '2026-05-03', NULL),
 (24, 10, 9, '2026-05-04', NULL),
-(25, 15, 2, '2026-05-05', NULL);
+(25, 15, 2, '2026-05-05', NULL),
+(26, 2, 1, '2026-05-06', NULL),
+(27, 3, 1, '2026-05-07', NULL);
