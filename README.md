@@ -116,5 +116,49 @@ The database uses:
 All five tables were populated successfully. Foreign Key and CHECK constraint tests were also performed successfully.
 
 
+## Week 3: Advanced SQL Queries and Performance Optimization
+
+### Objective
+The objective of Week 3 was to learn advanced SQL concepts and improve database query performance.
+
+### Concepts Covered
+- Subqueries
+- Common Table Expressions (CTEs)
+- Views
+- Indexing
+- EXPLAIN QUERY PLAN
+- Window Functions using RANK()
+
+### Tasks Completed
+
+1. Increased the database records to 200 loans.
+2. Created three subqueries to retrieve useful information about members and books.
+3. Used a CTE with the WITH clause to rewrite a subquery.
+4. Created two views:
+   - `overdue_loans`
+   - `member_activity`
+5. Used EXPLAIN QUERY PLAN to analyze query performance.
+6. Created an index on `loans(member_id)`.
+7. Compared query plans before and after indexing.
+8. Implemented the optional RANK() window function to rank members by monthly loan activity.
+
+### Query Performance Comparison
+
+| Before Indexing | After Indexing |
+|---|---|
+| SCAN loans | SEARCH loans USING INDEX |
+| Full table scan | Index-based lookup |
+
+The index improved the way SQLite searches for loans using the member_id column.
+
+### Learning Outcomes
+
+- Learned how to write nested SQL queries.
+- Understood how CTEs improve query readability.
+- Learned to create and use views.
+- Understood how indexes help improve data retrieval.
+- Learned to interpret basic query execution plans.
+- Practiced SQL window functions using RANK().
+
 ## Author
 Bhawna Khanna
